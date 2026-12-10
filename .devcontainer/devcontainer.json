@@ -9,7 +9,7 @@
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
     "ghcr.io/devcontainers/features/sshd:1": {}
   },
-  "postCreateCommand": "mkdir -p \"$HOME/.local/share\" && dotnet restore Interview.slnx",
+  "postCreateCommand": "mkdir -p \"$HOME/.local/share\" && dotnet restore Interview.slnx && (scripts/setup-assistant.sh || true)",
   "customizations": {
     "vscode": {
       "extensions": [

@@ -11,7 +11,8 @@
     ".vscode": true,
     ".gitignore": true,
     "scripts": true,
-    ".interview-extension": true
+    ".interview-extension": true,
+    "images": true
   },
   "workbench.startupEditor": "none",
   "workbench.editor.enablePreview": false,
