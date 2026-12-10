@@ -1,0 +1,46 @@
+{
+  "name": "interview-tools",
+  "displayName": "RipSim interview tools",
+  "description": "Opens the question 02 pull request as one diff and saves review comments on its lines.",
+  "publisher": "ripsim",
+  "version": "0.3.0",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "interview.openPullRequest", "title": "Open the pull request of question 2", "category": "Interview", "icon": "$(git-pull-request)" },
+      { "command": "interview.addComment", "title": "Add review comment on the selected lines", "category": "Interview", "icon": "$(comment-discussion)" },
+      { "command": "interview.commentCritical", "title": "Add as Critical" },
+      { "command": "interview.commentMustFix", "title": "Add as Must fix" },
+      { "command": "interview.commentBug", "title": "Add as Bug" },
+      { "command": "interview.deleteComment", "title": "Delete comment", "icon": "$(trash)" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "interview.commentCritical", "when": "false" },
+        { "command": "interview.commentMustFix", "when": "false" },
+        { "command": "interview.commentBug", "when": "false" },
+        { "command": "interview.deleteComment", "when": "false" }
+      ],
+      "editor/context": [
+        { "command": "interview.addComment", "when": "interview.inPrFile", "group": "navigation@0" }
+      ],
+      "editor/title": [
+        { "command": "interview.addComment", "when": "interview.inPrFile", "group": "navigation@0" }
+      ],
+      "comments/commentThread/context": [
+        { "command": "interview.commentCritical", "group": "inline@1", "when": "commentController == interview-review && commentThreadIsEmpty" },
+        { "command": "interview.commentMustFix", "group": "inline@2", "when": "commentController == interview-review && commentThreadIsEmpty" },
+        { "command": "interview.commentBug", "group": "inline@3", "when": "commentController == interview-review && commentThreadIsEmpty" }
+      ],
+      "comments/commentThread/title": [
+        { "command": "interview.deleteComment", "group": "navigation", "when": "commentController == interview-review && !commentThreadIsEmpty" }
+      ]
+    },
+    "keybindings": [
+      { "command": "interview.addComment", "key": "ctrl+alt+f", "mac": "cmd+alt+f", "when": "editorTextFocus && interview.inPrFile" }
+    ]
+  }
+}

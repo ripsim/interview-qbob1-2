@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Interview: run tests",
+      "type": "shell",
+      "command": "dotnet test Interview.slnx",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "statusbar": {
+          "label": "$(beaker) Run tests",
+          "detail": "Run all tests"
+        }
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Interview: check answers",
+      "type": "shell",
+      "command": "scripts/check-answers.sh",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "statusbar": {
+          "label": "$(checklist) Check answers",
+          "detail": "Check the answer to question 1 and the review comments of question 2"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Interview: submit",
+      "type": "shell",
+      "command": "scripts/submit.sh",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "statusbar": {
+          "label": "$(rocket) Submit",
+          "detail": "Check the answers, then open the pull request with your work"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Interview: install tools",
+      "type": "shell",
+      "command": "code --install-extension .interview-extension/interview-tools.vsix --force",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "never",
+        "close": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "workbench.editorAssociations": {
+    "**/README.md": "vscode.markdown.preview.editor",
+    "**/questions/**/*.md": "vscode.markdown.preview.editor"
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    ".devcontainer": true,
+    ".github": true,
+    ".vscode": true,
+    ".gitignore": true,
+    "scripts": true,
+    ".interview-extension": true
+  },
+  "workbench.startupEditor": "none",
+  "workbench.editor.enablePreview": false,
+  "workbench.tips.enabled": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "chat.commandCenter.enabled": false,
+  "editor.minimap.enabled": false,
+  "editor.formatOnSave": true,
+  "editor.wordWrap": "on",
+  "files.insertFinalNewline": true,
+  "explorer.compactFolders": false,
+  "extensions.ignoreRecommendations": true,
+  "git.openRepositoryInParentFolders": "never",
+  "markdown.preview.fontSize": 15,
+  "dotnet.defaultSolution": "Interview.slnx",
+  "dotnet.projects.enableFileBasedPrograms": false,
+  "files.readonlyInclude": {
+    "questions/**": true
+  },
+  "diffEditor.renderSideBySide": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "task.allowAutomaticTasks": "on",
+  "diffEditor.hideUnchangedRegions.enabled": false,
+  "dotnet.codeLens.enableTestsCodeLens": true,
+  "comments.openView": "never",
+  "chat.disableAIFeatures": true,
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.editor.enableAutoCompletions": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "chat.agent.enabled": false,
+  "inlineChat.enabled": false
+}
